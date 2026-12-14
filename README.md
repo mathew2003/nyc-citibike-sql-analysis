@@ -42,13 +42,13 @@ What the data shows:
 ## Data
 
 - Source: [Citi Bike System Data](https://citibikenyc.com/system-data), file `202606-citibike-tripdata` (six CSVs). The trip files are not stored in this repository because of their size.
-- 5,384,468 trips were loaded. Citi Bike's published files leave out trips under 60 seconds and staff trips.
+- 5,384,468 trips were loaded. Citi Bike's published files leave out trips under 60 seconds, staff trips, and trips to or from test stations.
 - Each trip has start and end time, start and end station, bike type, and member or casual rider type.
 
 ## Data preparation
 
 - **Loading:** the six CSVs were loaded with `LOAD DATA INFILE`, with blank fields stored as NULL.
-- **Checks:** no duplicate ride IDs (5,384,468 rows, 5,384,468 distinct IDs), and every day from May 30 to June 30 is present.
+- **Checks:** the row count in MySQL (5,384,468) matches the six source CSVs exactly, there are no duplicate ride IDs, and every day from May 30 to June 30 is present.
 - **Station ID cleanup:** five stations appeared under two IDs because of stray suffixes (such as `5303.06_` and `3184.07_OLD`). They were merged, which updated 3,043 start IDs and 3,126 end IDs.
 - **Missing stations:** 3,154 rides have no start station and 14,211 have no end station, which fits e-bikes ended away from a dock. They count in ride totals but not in station rankings.
 - **Date filter:** 635 rides in the June file started on May 30 or 31. They are left out of the analysis.
@@ -82,6 +82,6 @@ Built with MySQL 8.0 and MySQL Workbench on Windows.
 
 - This is one month, so the results say nothing about seasons or year-over-year change.
 - The analysis is descriptive. It covers the full published file for the month, not a sample.
-- The loaded count is about 2% below Citi Bike's reported 5,494,600 trips for June. The published files exclude some trips, but I did not confirm that this explains the whole gap.
+- The loaded count (5,384,468) is about 2% below the 5,494,600 trips Citi Bike reported for June. The loaded count matches the published CSVs exactly, so the difference is not from loading. The published files leave out some trips, but I did not confirm that this explains the gap or how the reported total is defined.
 - Weekday and weekend hourly averages assume 22 weekdays and 8 weekend days in June 2026. Juneteenth counts as a weekday.
 - Station coordinates are averages of the recorded positions, and there is no borough field in the data.
