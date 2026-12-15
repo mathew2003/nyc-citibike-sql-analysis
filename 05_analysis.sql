@@ -4,6 +4,15 @@
 
 USE citibike;
 
+-- Check: trips that fall into two exclusion groups
+-- (started in May AND longer than 24 hours). Explains why
+-- 635 + 1,229 exclusions remove 1,836 trips, not 1,864.
+SELECT COUNT(*) AS overlap
+FROM citibike.trips
+WHERE started_at < '2026-06-01'
+  AND TIMESTAMPDIFF(SECOND, started_at, ended_at) > 86400;
+  -- Result: 28
+
 -- Q0a. What bike types exist, and how many rides of each?
 SELECT rideable_type, COUNT(*) AS rides
 FROM trips
